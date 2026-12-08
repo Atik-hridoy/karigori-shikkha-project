@@ -1,0 +1,115 @@
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss" prefix(tw);
+@import "./index.css" layer(legacy);
+@import "./studio.css" layer(legacy);
+
+@plugin "daisyui" {
+  themes: false;
+  exclude: rootscrollgutter;
+  logs: false;
+}
+@plugin "daisyui/theme" {
+  name: "karigori";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #FCFDFB;
+  --color-base-200: #F0F5EB;
+  --color-base-300: #DDE7D6;
+  --color-base-content: #18382C;
+  --color-primary: #246A45;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #D9F58A;
+  --color-secondary-content: #294127;
+  --color-accent: #E6EED5;
+  --color-accent-content: #3D572E;
+  --color-neutral: #173E2D;
+  --color-neutral-content: #F5F9EF;
+  --color-info: #365F82;
+  --color-info-content: #FFFFFF;
+  --color-success: #2A7046;
+  --color-success-content: #FFFFFF;
+  --color-warning: #EAD095;
+  --color-warning-content: #4D3B0F;
+  --color-error: #B92F40;
+  --color-error-content: #FFFFFF;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@plugin "daisyui/theme" {
+  name: "karigori-dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #173E2D;
+  --color-base-200: #244B38;
+  --color-base-300: #44634C;
+  --color-base-content: #F3F8EE;
+  --color-primary: #D9F58A;
+  --color-primary-content: #294127;
+  --color-secondary: #BBD4A1;
+  --color-secondary-content: #263E24;
+  --color-accent: #355A3C;
+  --color-accent-content: #E8F3DA;
+  --color-neutral: #E7EFDE;
+  --color-neutral-content: #173E2D;
+  --color-info: #B1CFE6;
+  --color-info-content: #1E3B52;
+  --color-success: #BBDEA0;
+  --color-success-content: #234023;
+  --color-warning: #EAD095;
+  --color-warning-content: #4D3B0F;
+  --color-error: #FFAFB9;
+  --color-error-content: #661D2C;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+@theme {
+  --font-sans: "Be Vietnam", "Noto Bengali", sans-serif;
+}
+
+/* Existing editorial layouts share the same semantic theme as daisyUI. */
+:root, [data-theme] {
+  --bg: var(--color-base-100);
+  --surface: var(--color-base-100);
+  --surface-soft: var(--color-base-200);
+  --ink: var(--color-base-content);
+  --accent: var(--color-primary);
+  --accent-soft: var(--color-base-200);
+  --on-accent: var(--color-primary-content);
+  --line: var(--color-base-300);
+  --muted: color-mix(in srgb, var(--color-base-content) 67%, var(--color-base-100));
+  --dark: #173E2D;
+  --dark-raised: #2B5140;
+  --on-dark: #F4F9F0;
+  --muted-dark: #C8D8C6;
+  --accent-bright: #D9F58A;
+}
+[data-theme="karigori-dark"] {
+  --dark: var(--color-base-100);
+  --dark-raised: var(--color-base-200);
+  --dark-line: var(--color-base-300);
+  --on-dark: var(--color-base-content);
+  --muted-dark: color-mix(in srgb, var(--color-base-content) 75%, var(--color-base-100));
+  --accent-bright: var(--color-primary);
+}
+html { background: var(--color-base-100); }
+:focus-visible { outline-color: var(--color-primary); }
+.live-room { background: var(--color-base-100); }
+.live-controls { background: var(--color-base-100); }
+.live-panel, .main-video { background: var(--color-base-200); }
+.sidebar { color: var(--color-base-content); }
+.sidebar nav { display: block; }
+.hero-workshop { object-position: 58% center; }

@@ -1,0 +1,183 @@
+/* Marketplace presentation, inspired by Fiverr's search and category hierarchy. */
+:root {
+ --bg:#FFFFFF; --surface:#FFFFFF; --surface-soft:#F3F7F3; --ink:#282E29;
+ --accent:#167D45; --accent-hover:#0D6233; --accent-soft:#EAF5EC; --on-accent:#FFFFFF;
+ --line:#E4E8E4; --muted:#646C65; --dark:#003D29; --dark-raised:#14533E;
+ --dark-line:#37725D; --on-dark:#F4FAF5; --muted-dark:#C3D8C9; --accent-bright:#A4F0C5; --green:#147A43;
+}
+body {font-family:Inter,"Nirmala UI","Segoe UI",sans-serif;}
+.icon {vertical-align:middle;flex-shrink:0;}
+.marketplace-header {background:#fff;box-shadow:none;}
+.marketplace-header .header-inner {height:88px;min-height:88px;gap:28px;}
+.marketplace-header .logo {padding:0;flex-shrink:0;}
+.marketplace-header .logo-type {font-size:34px;font-weight:850;letter-spacing:-2px;line-height:.95;color:#26372C;}
+.brand-dot {color:#1DBF73;}
+.marketplace-header .logo-type small {font-size:12px;letter-spacing:.13em;font-weight:650;line-height:1.5;margin-top:7px;color:#626D64;}
+.header-search {display:flex;flex:1;max-width:530px;min-width:160px;height:42px;border:1px solid #BDC8BF;border-radius:5px;overflow:hidden;}
+.header-search:focus-within {outline:2px solid var(--accent);outline-offset:2px;}
+.header-search input {flex:1;min-width:0;padding:0 14px;border:0;background:transparent;font-size:14px;outline:none;}
+.header-search button {width:48px;border:0;background:#26332B;color:#fff;}
+.market-header-actions {display:flex;align-items:center;gap:22px;white-space:nowrap;margin-left:auto;}
+.market-header-actions button {border:0;background:none;padding:8px 0;font-size:14px;font-weight:650;}
+.market-header-actions button:hover {color:var(--accent);}
+.market-header-actions .market-join {border:1px solid #26372C;padding:8px 18px;border-radius:5px;}
+.market-header-actions .market-join:hover {background:var(--accent);border-color:var(--accent);color:#fff;}
+.category-nav {border-top:1px solid var(--line);background:#fff;}
+.category-nav-inner {display:flex;align-items:center;justify-content:space-between;gap:24px;overflow-x:auto;scrollbar-width:none;}
+.category-nav-inner::-webkit-scrollbar {display:none;}
+.category-nav button {background:none;border:0;border-bottom:3px solid transparent;padding:12px 0 10px;white-space:nowrap;font-size:13px;color:#5B655E;}
+.category-nav button:hover {border-bottom-color:var(--accent);color:var(--ink);}
+.market-hero-wrap {padding-top:28px;}
+.market-hero {display:grid;grid-template-columns:1.2fr 1fr;gap:24px;background:var(--dark);border-radius:10px;min-height:478px;color:var(--on-dark);overflow:hidden;isolation:isolate;}
+.market-hero-copy {padding:48px 0 44px 48px;position:relative;z-index:1;}
+.hero-kicker {display:flex;align-items:center;gap:9px;color:#C6E8D3;font-size:12px;font-weight:650;letter-spacing:.16em;}
+.hero-kicker>span {width:6px;height:6px;background:#A4F0C5;border-radius:50%;}
+.market-hero h1 {font-size:clamp(2rem,3.6vw,3.25rem);line-height:1.36;letter-spacing:-.045em;margin:22px 0 12px;font-weight:700;}
+.market-hero h1 em {font-style:normal;color:#B3E9BE;font-weight:500;}
+.market-hero-copy>p {font-size:15px;line-height:1.9;color:#D3E7D9;margin:0 0 26px;}
+.market-hero-search {display:flex;align-items:center;gap:12px;background:#fff;color:#59675B;border-radius:6px;padding:6px 6px 6px 16px;width:100%;max-width:560px;height:58px;}
+.market-hero-search:focus-within {outline:3px solid #96DDB5;outline-offset:3px;}
+.market-hero-search input {width:0;min-width:0;flex:1;font-size:14px;padding:8px 0;border:0;background:transparent;outline:none;}
+.market-hero-search button {width:46px;height:46px;border:0;border-radius:4px;background:#1D8B50;color:white;display:grid;place-items:center;}
+.market-hero-search button:hover {background:var(--accent-hover);}
+.market-popular {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;}
+.market-popular>span {font-size:12px;color:#D3E7D9;margin-right:2px;}
+.market-popular button {border:1px solid #629077;border-radius:5px;padding:4px 9px;background:transparent;color:#F4FAF5;font-size:12px;white-space:nowrap;}
+.market-popular button:hover {background:#fff;color:var(--dark);}
+.hero-assurances {display:flex;flex-wrap:wrap;gap:20px;margin-top:30px;font-size:12px;color:#D4E7D8;}
+.hero-assurances span {display:flex;gap:5px;align-items:center;}
+.hero-assurances svg {color:#A4F0C5;}
+.market-hero-visual {position:relative;align-self:stretch;min-width:0;margin:24px 24px 24px 12px;display:flex;align-items:center;}
+.hero-workshop {width:100%;height:100%;max-height:430px;object-fit:cover;object-position:58% center;border-radius:120px 10px 10px 10px;}
+.hero-photo-label {position:absolute;top:30px;right:16px;display:flex;align-items:center;gap:10px;background:#F9FCF8;color:#23392C;padding:12px 14px;border-radius:6px;box-shadow:0 4px 16px #00271820;}
+.photo-label-icon {color:var(--accent);}
+.hero-photo-label b {display:block;font-size:12px;letter-spacing:-.02em;}
+.hero-photo-label span:not(.photo-label-icon) {display:block;font-size:12px;color:var(--muted);margin-top:2px;}
+.floating-lesson {position:absolute;bottom:24px;left:-24px;right:18px;display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid #E2E9E0;border-radius:7px;color:var(--ink);text-align:left;box-shadow:0 8px 28px #00271824;}
+.lesson-play {width:40px;height:40px;background:#E8F5EB;color:#167D45;display:grid;place-items:center;border-radius:50%;flex-shrink:0;}
+.floating-lesson small {display:block;font-size:12px;letter-spacing:.09em;color:var(--muted);margin-bottom:3px;}
+.floating-lesson b {display:block;font-size:12px;}
+.lesson-tag {margin-left:auto;background:#EBF4EB;padding:3px 8px;border-radius:4px;color:#287344;font-size:12px;}
+.skill-section {padding-top:28px;padding-bottom:56px;}
+.skill-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;}
+.skill-tile {display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:7px;padding:20px 16px;min-height:112px;}
+.skill-tile span {font-size:12px;font-weight:650;}
+.skill-tile:hover,.skill-tile.selected {background:#F1F8F1;border-color:#79A98A;}
+.skill-tile svg {color:#345942;}
+.marketplace-catalog {padding-top:12px;padding-bottom:80px;scroll-margin-top:145px;}
+.market-section-heading {display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px;}
+.market-section-heading .eyebrow {font-size:12px;letter-spacing:.14em;}
+.market-section-heading h2 {font-weight:650;font-size:clamp(1.7rem,2.6vw,2.15rem);letter-spacing:-.04em;margin:8px 0 10px;line-height:1.45;}
+.market-section-heading p {font-size:14px;color:var(--muted);margin:0;}
+.browse-all {border:0;background:none;text-decoration:underline;text-underline-offset:5px;padding:8px 0;font-size:13px;white-space:nowrap;font-weight:600;}
+.browse-all:hover {color:var(--accent);}
+.catalog-toolbar {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.catalog-categories {display:flex;gap:7px;flex-wrap:wrap;}
+.catalog-categories button {border:1px solid var(--line);background:#fff;font-size:12px;border-radius:5px;padding:8px 10px;font-weight:600;}
+.catalog-categories button:hover {border-color:#93AD99;}
+.catalog-categories .active {background:#263B2D;color:#fff;border-color:#263B2D;}
+.catalog-options {display:flex;gap:14px;flex-shrink:0;}
+.catalog-options label {display:flex;gap:4px;font-size:12px;font-weight:500;color:var(--muted);}
+.catalog-options select {background:transparent;border:0;font-size:12px;font-weight:600;padding:0 18px 0 0;width:auto;min-height:24px;border-radius:0;color:var(--ink);}
+.catalog-result-line {display:flex;justify-content:space-between;align-items:center;gap:16px;margin:16px 0 20px;font-size:12px;color:var(--muted);}
+.catalog-result-line button {background:none;border:0;color:var(--accent);text-decoration:underline;font-size:12px;}
+.market-course-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px;}
+.marketplace-course {border:0;border-radius:0;box-shadow:none;overflow:visible;background:transparent;}
+.marketplace-course .course-cover {height:auto;display:block;padding:0;border:0;border-radius:7px;overflow:hidden;aspect-ratio:1.5;background:#EDF2EA;}
+.cover-link {display:block;border:0;padding:0;background:none;width:100%;height:100%;}
+.cover-link img {display:block;width:100%;height:100%;object-fit:cover;transition:transform 250ms var(--ease);}
+.cover-link:hover img {transform:scale(1.035);}
+.marketplace-course .badge-light {position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:4px;font-size:12px;background:#fff;color:#25412E;}
+.marketplace-course .badge-light .live-dot {width:5px;height:5px;background:#198342;}
+.save-course {position:absolute;right:10px;top:10px;display:grid;place-items:center;background:#FFFFFFF0;border:0;width:30px;height:30px;border-radius:50%;color:#344636;}
+.save-course.saved {color:#167D45;}
+.save-course.saved svg {fill:#167D45;}
+.marketplace-course .course-body {padding:14px 0 0;gap:10px;}
+.market-seller {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.market-seller button {display:flex;align-items:center;gap:7px;background:none;border:0;padding:0;font-size:12px;text-align:left;}
+.market-seller button:hover b {text-decoration:underline;}
+.market-seller .avatar-sm {width:24px;height:24px;font-size:12px;background:#EDF2EA;color:#315239;}
+.seller-verified {display:flex;align-items:center;gap:3px;font-size:12px;color:#47724F;white-space:nowrap;}
+.course-title {text-align:left;display:block;border:0;background:none;padding:0;}
+.marketplace-course .course-title h3 {font-size:16px;font-weight:500;line-height:1.55;margin:0;letter-spacing:-.02em;min-height:50px;}
+.course-title:hover {color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.course-details {display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;color:#6C756D;}
+.course-details>span+span::before {content:"·";margin-right:5px;}
+.marketplace-course .rating-row {display:flex;align-items:center;gap:5px;font-size:12px;margin-top:2px;}
+.rating-row>.icon {fill:currentColor;color:#2B3A2D;}
+.course-duration {display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted);font-size:12px;}
+.marketplace-course .price-row {border-top:1px solid #EEF0ED;margin-top:2px;padding-top:10px;gap:6px;}
+.marketplace-course .price-row>span {font-size:12px;}
+.marketplace-course .price-row strong {font-size:16px;color:#263B2D;margin-left:3px;}
+.course-enroll {padding:0;background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:12px;color:var(--ink);}
+.course-enroll:hover {color:var(--accent);}
+.catalog-empty {padding:60px 20px;text-align:center;border:1px dashed #B7CDBB;border-radius:8px;}
+.catalog-empty p {color:var(--muted);}
+.market-benefits-wrap {padding-bottom:80px;}
+.market-benefits {display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;padding:56px;background:#EDF6ED;border-radius:10px;}
+.benefit-brand {font-size:28px;font-weight:800;letter-spacing:-1.5px;color:#263B2D;}
+.benefit-brand>span {color:#159A52;}
+.benefit-brand small {font-size:22px;letter-spacing:-.5px;font-weight:400;}
+.benefit-intro h2 {font-size:30px;font-weight:650;line-height:1.5;letter-spacing:-.035em;margin:20px 0 12px;}
+.benefit-intro p {font-size:14px;color:#536857;line-height:1.9;margin-bottom:24px;}
+.benefit-intro .btn-dark {font-size:12px;border-radius:5px;}
+.benefit-list {display:grid;grid-template-columns:1fr 1fr;gap:32px 30px;align-content:center;}
+.benefit-list svg {color:#386446;}
+.benefit-list h3 {font-size:15px;font-weight:650;margin:10px 0 6px;}
+.benefit-list p {font-size:12px;color:#536857;line-height:1.9;margin:0;}
+.market-instructors {padding-bottom:80px;scroll-margin-top:145px;}
+.market-instructor-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;}
+.market-instructor-card {display:block;min-width:0;background:#fff;text-align:left;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.market-instructor-card:hover {border-color:#91AC96;}
+.mentor-image {position:relative;aspect-ratio:1.45;overflow:hidden;}
+.mentor-image img {width:100%;height:100%;display:block;object-fit:cover;}
+.mentor-specialty {position:absolute;bottom:12px;left:12px;background:#fff;color:#2B4933;border-radius:4px;padding:4px 7px;font-size:12px;font-weight:600;}
+.mentor-copy {display:flex;align-items:center;gap:8px;padding:15px 12px;}
+.mentor-copy .avatar-sm {background:#31583F;font-size:12px;width:26px;height:26px;}
+.mentor-copy h3 {font-size:12px;letter-spacing:0;margin:0 0 2px;font-weight:650;}
+.mentor-copy>div>span {font-size:12px;color:var(--muted);}
+.mentor-copy>b {margin-left:auto;display:flex;align-items:center;gap:3px;font-size:12px;}
+.mentor-copy>b svg {fill:currentColor;}
+.market-teacher-wrap {padding-bottom:80px;}
+.market-teacher-banner {background:#F6F2E9;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;border-radius:10px;padding:54px 56px;align-items:center;color:#3C4838;}
+.market-teacher-banner .eyebrow {font-size:12px;color:#5C7050;letter-spacing:.12em;}
+.market-teacher-banner h2 {font-size:32px;font-weight:650;line-height:1.5;margin:16px 0;}
+.market-teacher-banner p {font-size:14px;color:#65725C;}
+.market-teacher-banner button {background:#344B2B;border:0;color:#fff;border-radius:5px;padding:12px 20px;font-size:12px;font-weight:650;margin-top:12px;}
+.market-teacher-banner button:hover {background:#243C1B;}
+.teacher-note {border-left:1px solid #D5DCC9;padding-left:50px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;}
+.teacher-note>strong {font-size:30px;font-weight:500;line-height:1.6;}
+.teacher-note em {font-style:normal;color:#6C7E51;}
+.teacher-note>span {font-size:12px;line-height:1.8;color:#647259;}
+.market-footer {padding:0;border-top:1px solid var(--line);}
+.footer-grid {display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:48px;padding:48px 0;}
+.footer-brand>b {font-size:30px;letter-spacing:-1.5px;}
+.footer-brand>b>span {color:#1DBF73;}
+.footer-brand p {font-size:13px;color:#667166;line-height:1.9;}
+.footer-brand small {font-size:12px;}
+.footer-grid h3 {font-size:13px;font-weight:650;color:var(--ink);margin:6px 0 18px;}
+.footer-grid button {display:block;padding:0;margin:0 0 12px;border:0;background:none;color:#667166;font-size:12px;text-align:left;}
+.footer-grid button:hover {color:var(--accent);text-decoration:underline;}
+.footer-grid>div>p {font-size:12px;line-height:1.9;}
+.footer-bottom {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid var(--line);font-size:12px;}
+.footer-bottom>div {display:flex;align-items:center;gap:20px;}
+.course-detail-modal>img {display:block;width:100%;height:220px;object-fit:cover;border-radius:8px;}
+.course-detail-facts {display:flex;gap:8px;flex-wrap:wrap;}
+.course-detail-facts span {padding:5px 9px;background:var(--accent-soft);border-radius:4px;font-size:12px;}
+.detail-price {display:flex;align-items:center;gap:12px;margin:20px 0;}
+.detail-price>b {font-size:28px;}
+.detail-price>s {color:var(--muted);}
+.mentor-detail {text-align:center;}
+.mentor-detail .avatar-lg {margin:8px auto;}
+@media(min-width:1440px) {.container {max-width:1400px;} .market-hero h1 {font-size:54px;}.market-hero-copy{padding:56px 0 56px 60px;}.market-hero-visual {margin:28px 28px 28px 18px;}.hero-workshop {max-height:470px;}}
+@media(max-width:1160px) {.marketplace-header .header-inner{gap:20px;}.market-header-actions{gap:16px;}.market-header-actions button{font-size:12px;}.market-dashboard{display:none;}.market-hero-copy{padding-left:32px;}.market-popular>span{width:100%;}.hero-assurances{gap:12px;}.catalog-toolbar{flex-direction:column;}.catalog-options{width:100%;justify-content:flex-end;}.skill-tile{padding:18px 12px;}.skill-tile span{font-size:12px;}.market-course-grid{gap:28px 16px;}.market-seller{gap:4px;}.seller-verified{font-size:12px;}.market-benefits{gap:40px;padding:40px;}.mentor-copy .avatar-sm{display:none;}}
+@media(max-width:960px) {.marketplace-header .header-inner{height:80px;min-height:80px;}.market-teach{display:none;}.market-hero{grid-template-columns:1fr .85fr;}.market-hero h1{font-size:34px;}.market-hero-copy>p{font-size:13px;}.market-hero-copy{padding:36px 0 36px 28px;}.hero-assurances{font-size:12px;}.market-hero-search{height:54px;gap:8px;padding-left:12px;}.market-hero-search>svg{display:none;}.market-hero-search input{font-size:12px;}.market-hero-visual{margin-left:0;margin-right:18px;}.hero-photo-label{top:20px;right:10px;padding:10px;}.hero-photo-label b{font-size:12px;}.photo-label-icon{display:none;}.floating-lesson{left:-12px;right:10px;padding:10px;gap:8px;}.floating-lesson b{font-size:12px;}.lesson-tag{display:none;}.skill-grid{grid-template-columns:repeat(4,minmax(0,1fr));}.skill-tile{min-height:96px;}.market-course-grid{grid-template-columns:repeat(3,minmax(0,1fr));}.market-instructor-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.market-benefits{grid-template-columns:1fr;gap:32px;}.market-teacher-banner{padding:36px;gap:32px;}.market-teacher-banner h2{font-size:27px;}.teacher-note{padding-left:30px;}.teacher-note>strong{font-size:24px;}.footer-grid{gap:28px;}.market-section-heading{align-items:flex-start;}}
+@media(max-width:640px) {.marketplace-header .header-inner{flex-wrap:wrap;height:auto;min-height:0;padding-top:18px;padding-bottom:16px;gap:16px;}.marketplace-header .logo-type{font-size:30px;}.marketplace-header .logo-type small{font-size:12px;}.market-header-actions{gap:18px;}.market-header-actions button{font-size:13px;}.market-header-actions .market-join{padding:6px 14px;}.header-search{order:3;flex-basis:100%;max-width:none;height:42px;}.category-nav-inner{gap:22px;}.category-nav button{font-size:12px;padding:10px 0 8px;}.market-hero-wrap{padding-top:20px;}.market-hero{grid-template-columns:1fr;gap:0;border-radius:7px;}.market-hero-copy{padding:30px 24px;}.hero-kicker{font-size:12px;}.market-hero h1{font-size:34px;margin-top:20px;margin-bottom:16px;}.market-hero-copy>p{font-size:13px;margin-bottom:22px;}.desktop-break{display:none;}.market-hero-search{height:54px;padding-left:12px;}.market-hero-search input{font-size:12px;}.market-hero-search button{width:42px;height:42px;}.market-popular{gap:6px;}.market-popular>span{width:auto;margin-right:4px;font-size:12px;}.market-popular button{font-size:12px;padding:4px 7px;}.hero-assurances{gap:10px;margin-top:22px;font-size:12px;}.hero-assurances svg{width:12px;height:12px;}.market-hero-visual{margin:0 20px 20px;min-height:265px;}.hero-workshop{height:265px;max-height:none;object-position:center;border-radius:60px 6px 6px 6px;}.hero-photo-label{top:15px;right:12px;}.floating-lesson{left:12px;right:12px;bottom:14px;}.floating-lesson b{font-size:12px;}.skill-section{padding-top:20px;padding-bottom:40px;}.skill-grid{display:flex;overflow-x:auto;gap:10px;padding-bottom:8px;scrollbar-width:thin;}.skill-tile{min-width:125px;min-height:100px;padding:16px 12px;}.skill-tile span{font-size:12px;}.marketplace-catalog{padding-top:4px;padding-bottom:48px;scroll-margin-top:200px;}.market-section-heading{flex-direction:column;gap:10px;margin-bottom:22px;}.market-section-heading h2{font-size:27px;}.market-section-heading p{font-size:12px;line-height:1.9;}.market-section-heading .eyebrow{font-size:12px;}.browse-all{font-size:12px;}.catalog-categories{gap:6px;}.catalog-categories button{font-size:12px;padding:7px 9px;}.catalog-options{justify-content:space-between;}.market-course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;}.marketplace-course .course-cover{aspect-ratio:1.25;border-radius:5px;}.marketplace-course .badge-light{left:6px;bottom:6px;font-size:12px;padding:3px 5px;}.save-course{right:6px;top:6px;width:26px;height:26px;}.save-course svg{width:16px;height:16px;}.marketplace-course .course-body{padding-top:10px;gap:8px;}.market-seller button{font-size:12px;gap:5px;}.market-seller .avatar-sm{width:20px;height:20px;font-size:12px;}.seller-verified{display:none;}.marketplace-course .course-title h3{font-size:13px;line-height:1.6;min-height:63px;}.course-details{font-size:12px;}.marketplace-course .rating-row{font-size:12px;gap:4px;}.course-duration{display:none;}.marketplace-course .price-row{flex-wrap:wrap;padding-top:8px;gap:4px;}.marketplace-course .price-row>span{font-size:12px;}.marketplace-course .price-row strong{font-size:14px;margin-left:2px;}.course-enroll{font-size:12px;}.market-benefits-wrap{padding-bottom:48px;}.market-benefits{padding:28px 24px;border-radius:7px;}.benefit-intro h2{font-size:26px;}.benefit-intro p{font-size:12px;}.benefit-brand{font-size:27px;}.benefit-list{gap:28px 20px;}.benefit-list h3{font-size:12px;}.benefit-list p{font-size:12px;}.market-instructors{padding-bottom:48px;}.market-instructor-grid{gap:14px;}.mentor-copy{padding:12px 10px;gap:4px;}.mentor-copy h3{font-size:12px;}.mentor-copy>b{font-size:12px;gap:2px;}.mentor-copy>b svg{width:10px;height:10px;}.mentor-specialty{font-size:12px;left:7px;bottom:7px;max-width:calc(100% - 14px);}.mentor-copy>div>span{font-size:12px;}.market-teacher-wrap{padding-bottom:48px;}.market-teacher-banner{grid-template-columns:1fr;padding:30px 24px;gap:28px;}.market-teacher-banner .eyebrow{font-size:12px;}.market-teacher-banner h2{font-size:26px;}.market-teacher-banner p{font-size:12px;}.teacher-note{border-left:0;border-top:1px solid #D5DCC9;padding:24px 0 0;gap:16px;}.teacher-note>strong{font-size:24px;}.footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px;padding:36px 0;}.footer-grid h3{font-size:12px;}.footer-grid button{font-size:12px;}.footer-bottom{align-items:flex-start;flex-direction:column;gap:14px;padding:20px 0;font-size:12px;}.footer-bottom>div{gap:14px;flex-wrap:wrap;}}
+@media(max-width:360px) {.market-hero-copy{padding-left:18px;padding-right:18px;}.market-hero h1{font-size:29px;}.market-popular>span{width:100%;}.hero-assurances{gap:6px;font-size:12px;}.market-course-grid{grid-template-columns:1fr;}.marketplace-course .course-title h3{min-height:0;font-size:15px;}.course-duration{display:flex;}.marketplace-course .course-cover{aspect-ratio:1.5;}}
+@media(prefers-reduced-motion:reduce) {.cover-link img {transition:none;}}
+
+/* Readable marketplace labels and body copy. */
+.market-seller button{font-size:13px}.seller-verified{font-size:12px}.marketplace-course .rating-row{font-size:14px}.course-duration{font-size:12px}.course-details{font-size:12px}.catalog-categories button,.catalog-options label,.catalog-options select,.catalog-result-line,.catalog-result-line button,.course-enroll,.footer-grid button{font-size:14px}.marketplace-course .price-row>span{font-size:13px}.skill-tile span{font-size:14px}.category-nav button{font-size:14px}.market-section-heading p,.market-hero-copy>p,.benefit-intro p{font-size:16px}.benefit-list p,.market-teacher-banner p,.footer-grid>div>p,.footer-brand p{font-size:14px}.benefit-list h3,.footer-grid h3{font-size:16px}.market-hero-search input{font-size:15px}.market-popular{row-gap:10px}.floating-lesson b,.mentor-copy h3{font-size:14px}.mentor-copy>b{font-size:13px}.mentor-copy>div>span{font-size:12px}.hero-assurances{gap:12px}.market-course-grid{row-gap:36px}.market-seller{flex-wrap:wrap}.marketplace-course .course-title h3{font-size:17px;min-height:54px}
+@media(max-width:1160px){.seller-verified{display:none}.catalog-options{justify-content:flex-start}.marketplace-course .rating-row{flex-wrap:wrap}.course-duration{margin-left:0}}
+@media(max-width:640px){.marketplace-course .course-title h3{font-size:15px;min-height:72px}.market-seller button{font-size:12px}.marketplace-course .rating-row{font-size:12px}.course-details{font-size:12px}.course-enroll{font-size:12px}.catalog-categories button{font-size:12px}.catalog-options{justify-content:space-between}.mentor-copy{flex-wrap:wrap}.mentor-copy h3{font-size:13px}.mentor-copy>b{font-size:12px}.hero-assurances{font-size:12px;gap:10px}.hero-assurances span{gap:4px}.market-popular>span{width:100%}.market-popular button{font-size:12px}.hero-photo-label{max-width:90%}.hero-photo-label b{font-size:12px}.hero-photo-label span:not(.photo-label-icon){font-size:12px}.floating-lesson b{font-size:12px}.market-hero-copy>p{font-size:15px}.marketplace-catalog{scroll-margin-top:200px}.footer-grid button{font-size:14px}.benefit-list{grid-template-columns:1fr}.benefit-list h3{font-size:16px}}
+@media(max-width:360px){.marketplace-course .course-title h3{min-height:0}}

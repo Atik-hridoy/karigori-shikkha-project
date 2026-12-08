@@ -1,0 +1,25 @@
+{
+  "mode": "built-in image_gen",
+  "photos": [
+    {
+      "file": "electrical-workshop.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial course cover photo for a Bangladeshi hands-on learning marketplace. Landscape 3:2. Authentic contemporary Bangladesh adult vocational education environment, natural window light, rich realistic materials, professional photography. No text, no logos, no watermarks, no illustration, no UI. Subjects must be adults. Carefully realistic hands and tools. Warm human atmosphere, subtle forest green accents. A friendly Bangladeshi male instructor aged 35 in a sage green work shirt explaining a safe disconnected low-voltage electrical training board to a curious adult male student in a tan shirt at a workbench. Both have natural expressions, look at the training board, with a multimeter and neatly organized insulated tools. Medium shot, instructor on the right, uncluttered workshop in the background. No exposed mains electricity or sparks."
+    },
+    {
+      "file": "tailoring-workshop.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial course cover photo for a Bangladeshi hands-on learning marketplace. Landscape 3:2. Authentic contemporary Bangladesh adult vocational education environment, natural window light, rich realistic materials, professional photography. No text, no logos, no watermarks, no illustration, no UI. Subjects must be adults. Carefully realistic hands and tools. Warm human atmosphere, subtle forest green accents. A confident Bangladeshi female tailoring instructor in her thirties wearing a tasteful dark green cotton outfit, demonstrating fabric measuring and pattern cutting at a sunlit tailoring table. A sewing machine sits beside neatly folded cream and green fabric, one adult woman student watching the demonstration. Beautiful tactile materials, medium close shot, genuine practical skills training."
+    },
+    {
+      "file": "digital-workshop.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial course cover photo for a Bangladeshi hands-on learning marketplace. Landscape 3:2. Authentic contemporary Bangladesh adult vocational education environment, natural window light, rich realistic materials, professional photography. No text, no logos, no watermarks, no illustration, no UI. Subjects must be adults. Carefully realistic hands and tools. Warm human atmosphere, subtle forest green accents. A young adult Bangladeshi male developer in a muted olive overshirt working at a clean desk with a laptop displaying indistinct coding lines, and a large external screen with colorful but non-readable abstract interface layout. Over-the-shoulder view including natural side profile and realistic hands, small plant, warm daylight in a modern compact studio. No legible text."
+    },
+    {
+      "file": "mobile-workshop.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: editorial course cover photo for a Bangladeshi hands-on learning marketplace. Landscape 3:2. Authentic contemporary Bangladesh adult vocational education environment, natural window light, rich realistic materials, professional photography. No text, no logos, no watermarks, no illustration, no UI. Subjects must be adults. Carefully realistic hands and tools. Warm human atmosphere, subtle forest green accents. An experienced Bangladeshi smartphone repair instructor wearing a charcoal shirt, using precision tools to explain a disassembled smartphone on a forest green anti-static repair mat. Another adult student is partially visible watching. Organized screw trays, precision screwdriver, magnifier and soft background shelves. Close medium crop, real tactile craft detail, no branded devices."
+    },
+    {
+      "file": "plumbing-workshop.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: original editorial cover photo for a Bangladeshi plumbing skills course marketplace. Landscape 3:2. Realistic Bangladeshi adult plumbing instructor wearing a dark green work shirt demonstrating correct assembly of white PVC pipes with elbows and a water tap on a workbench to an attentive young adult student. Plumbing training workshop with organized wrenches and a pipe cutter, warm daylight, subtle green and cream palette, approachable authentic vocational learning environment. Medium shot with realistic hands, tools and pipe geometry. Clearly plumbing, no electrical equipment. No text, no logos, no watermark, no UI."
+    }
+  ]
+}
