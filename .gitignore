@@ -3,3 +3,6 @@ dist/
 .npm-cache/
 *.log
 .DS_Store
+
+.env.local
+.env
