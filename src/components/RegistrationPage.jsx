@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import Modal from './Modal.jsx'
 import Icon from './Icon.jsx'
 import { CATEGORIES } from '../data/mockData.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
@@ -11,12 +10,11 @@ function Field({label,children}) {
 const inputClass='tw:input tw:w-full'
 const selectClass='tw:select tw:w-full'
 
-export default function RegistrationPage({mode,onNavigate,onDemo}) {
+export default function RegistrationPage({mode,onNavigate}) {
  const { t } = useLanguage()
  const { signUp, isConfigured } = useAuth()
  const instructor=mode==='instructor'
  const [done,setDone]=useState(false)
- const [showDemo,setShowDemo]=useState(false)
  const [submitting,setSubmitting]=useState(false)
  const [error,setError]=useState('')
 
@@ -52,7 +50,7 @@ export default function RegistrationPage({mode,onNavigate,onDemo}) {
    setSubmitting(false)
   }
  }
- if(done) return <main className="container tw:py-12"><div className="tw:card tw:card-border tw:mx-auto tw:max-w-lg tw:bg-base-100 tw:text-center tw:shadow-sm"><div className="tw:card-body tw:items-center tw:gap-5 tw:p-8"><span className="tw:grid tw:size-16 tw:place-items-center tw:rounded-full tw:bg-base-200"><Icon name="check" size={30}/></span><span className="tw:badge">{t('ডেমো প্রিভিউ', 'Demo preview')}</span><h1 className="tw:text-2xl tw:font-semibold">{instructor?t('শেখানোর প্রস্তুতি সম্পন্ন।', 'Teaching setup complete.'):t('শেখার প্রস্তুতি সম্পন্ন।', 'Learning setup complete.')}</h1><p className="tw:text-sm tw:text-base-content/65">{t('ডেমোতে পরের ধাপটি ঘুরে দেখো।', 'Explore the next step in the demo.')}</p><button className="tw:btn tw:btn-primary tw:w-full" onClick={onDemo}>{t('ডেমো ড্যাশবোর্ড দেখুন', 'Explore the demo dashboard')}</button><button className="tw:btn tw:btn-ghost" onClick={()=>onNavigate('home')}>{t('হোমে ফিরে যান', 'Back to home')}</button></div></div></main>
+ if(done) return <main className="container tw:py-12"><div className="tw:card tw:card-border tw:mx-auto tw:max-w-lg tw:bg-base-100 tw:text-center tw:shadow-sm"><div className="tw:card-body tw:items-center tw:gap-5 tw:p-8"><span className="tw:grid tw:size-16 tw:place-items-center tw:rounded-full tw:bg-base-200"><Icon name="check" size={30}/></span><span className="tw:badge tw:badge-success tw:badge-outline">{instructor?t('ইনস্ট্রাক্টর অ্যাকাউন্ট', 'Instructor Account'):t('শিক্ষার্থী অ্যাকাউন্ট', 'Student Account')}</span><h1 className="tw:text-2xl tw:font-semibold">{instructor?t('ইনস্ট্রাক্টর অ্যাকাউন্ট তৈরি সম্পন্ন।', 'Instructor account created.'):t('শিক্ষার্থী অ্যাকাউন্ট তৈরি সম্পন্ন।', 'Student account created.')}</h1><p className="tw:text-sm tw:text-base-content/65">{t('আপনার তথ্য সফলভাবে Firebase-এ সংরক্ষিত হয়েছে।', 'Your account has been saved to Firebase.')}</p><button className="tw:btn tw:btn-primary tw:w-full" onClick={()=>onNavigate(instructor?'dashboard':'home')}>{instructor?t('ইনস্ট্রাক্টর ড্যাশবোর্ডে যান', 'Go to Instructor Dashboard'):t('কোর্সগুলো দেখুন', 'Browse courses')}</button></div></div></main>
  return <main className="container tw:py-10 tw:lg:py-14">
   <div className="tw:mb-6 tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3"><button className="tw:btn tw:btn-ghost tw:btn-sm" onClick={()=>onNavigate('home')}>{t('হোমে ফিরে যান', 'Back to home')}</button><span className="tw:badge tw:badge-outline">Karigori Shikkha / {instructor?t('ইনস্ট্রাক্টর', 'Instructor'):t('শিক্ষার্থী', 'Learner')}</span></div>
   <div className="tw:grid tw:gap-7 tw:lg:grid-cols-[.85fr_1.15fr]">
@@ -60,8 +58,12 @@ export default function RegistrationPage({mode,onNavigate,onDemo}) {
     <div className="tw:card-body tw:gap-6 tw:p-7 tw:md:p-10"><span className="tw:badge tw:badge-outline tw:text-xs">{t('নতুন অধ্যায় শুরু হোক এখান থেকেই', 'A NEW CHAPTER STARTS HERE')}</span><h1 className="tw:text-3xl tw:font-bold tw:leading-relaxed tw:tracking-tight tw:md:text-4xl">{instructor?<>{t('তোমার জানা কাজটাই', 'The skill you know')}<br/>{t('কারও নতুন শুরু।', 'is someone else’s new start.')}</>:<>{t('ছোট্ট একটি শুরু।', 'A small start.')}<br/>{t('বড় হওয়ার সুযোগ।', 'A big opportunity to grow.')}</>}</h1><p className="tw:text-base tw:leading-loose tw:text-base-content/75">{instructor?t('নিজের অভিজ্ঞতা দিয়ে কোর্স তৈরি করো। শিক্ষার্থীদের হাতে-কলমে শেখাও, নিজের পরিচয় গড়ো।', 'Create courses with your experience. Teach learners hands-on and build your identity.'):t('অভিজ্ঞ মানুষের সঙ্গে কাজ করে শেখো। তোমার সময়, পছন্দ আর লক্ষ্যে এগিয়ে চলো।', 'Learn by working alongside experienced people. Move forward at your own time, choice, and goals.')}</p><div className="tw:space-y-4 tw:text-sm">{(instructor?[t('নিজের কোর্স ও মূল্য নির্ধারণ', 'Set your own courses and pricing'),t('লাইভ ক্লাস ও কোর্স পরিচালনা', 'Run live classes and manage courses'),t('এক জায়গায় শিক্ষার্থীদের দেখাশোনা', 'Manage all your learners in one place')]:[t('লাইভ ও রেকর্ডেড কোর্স', 'Live and recorded courses'),t('বাংলায় হাতে-কলমে শেখা', 'Hands-on learning in Bangla'),t('নিজের গতিতে নতুন দক্ষতা', 'New skills at your own pace')]).map(item=><div className="tw:flex tw:items-center tw:gap-3" key={item}><Icon name="check" size={19}/><span>{item}</span></div>)}</div><div className="tw:mt-auto tw:pt-6"><img className="tw:aspect-[1.55] tw:w-full tw:rounded-2xl tw:object-cover" src={'/images/courses/'+(instructor?'tailoring-workshop.png':'electrical-workshop.png')} alt={instructor?'হাতে-কলমে শেখানোর কর্মশালা':'ইনস্ট্রাক্টরের সঙ্গে শেখা'} width="768" height="512"/></div></div>
    </aside>
    <section className="tw:card tw:card-border tw:order-1 tw:bg-base-100 tw:shadow-sm tw:lg:order-none">
-    <div className="tw:card-body tw:gap-6 tw:p-6 tw:md:p-9"><div><span className="tw:badge tw:badge-ghost tw:mb-3">{instructor?t('শেখাতে চাই', 'Want to teach'):t('শিখতে চাই', 'Want to learn')}</span><h2 className="tw:text-2xl tw:font-semibold">{instructor?t('ইনস্ট্রাক্টর হিসেবে যোগ দাও', 'Join as an instructor'):t('তোমার শেখার যাত্রা শুরু হোক', 'Start your learning journey')}</h2><p className="tw:mt-2 tw:text-sm tw:leading-relaxed tw:text-base-content/65">{t('তোমার পরিচয় ও আগ্রহের বিষয়গুলো জানাও।', 'Tell us about yourself and your interests.')}</p></div>
-     <div className="tw:alert tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-3 tw:border-base-300 tw:bg-base-200 tw:text-sm"><span className="tw:flex tw:items-center tw:gap-2"><Icon name="play" size={17}/>{t('আগে ঘুরে দেখতে চাও?', 'Want to take a look first?')}</span><button className="tw:btn tw:btn-sm" type="button" onClick={()=>setShowDemo(true)}>{t('ডেমো দেখুন', 'Explore demo')}</button></div>
+    <div className="tw:card-body tw:gap-6 tw:p-6 tw:md:p-9">
+     <div className="tw:join tw:w-full">
+      <button type="button" className={'tw:btn tw:join-item tw:flex-1 tw:btn-sm '+(!instructor?'tw:btn-primary':'tw:btn-outline')} onClick={()=>onNavigate('student-register')}>{t('শিক্ষার্থী (Student)', 'As Student')}</button>
+      <button type="button" className={'tw:btn tw:join-item tw:flex-1 tw:btn-sm '+(instructor?'tw:btn-primary':'tw:btn-outline')} onClick={()=>onNavigate('instructor-register')}>{t('ইনস্ট্রাক্টর (Instructor)', 'As Instructor')}</button>
+     </div>
+     <div><span className="tw:badge tw:badge-ghost tw:mb-3">{instructor?t('শেখাতে চাই', 'Want to teach'):t('শিখতে চাই', 'Want to learn')}</span><h2 className="tw:text-2xl tw:font-semibold">{instructor?t('ইনস্ট্রাক্টর হিসেবে যোগ দাও', 'Join as an instructor'):t('তোমার শেখার যাত্রা শুরু হোক', 'Start your learning journey')}</h2><p className="tw:mt-2 tw:text-sm tw:leading-relaxed tw:text-base-content/65">{t('তোমার পরিচয় ও আগ্রহের বিষয়গুলো জানাও।', 'Tell us about yourself and your interests.')}</p></div>
      <form className="tw:space-y-5" onSubmit={handleSubmit}>
       <fieldset className="tw:fieldset tw:gap-5 tw:border-0 tw:p-0"><legend className="tw:fieldset-legend tw:pb-3 tw:text-sm">{t('ব্যক্তিগত তথ্য', 'Personal details')}</legend>
        <Field label={t('পূর্ণ নাম', 'Full name')}><input className={inputClass} name="name" autoComplete="name" required placeholder={t('তোমার নাম', 'Your name')}/></Field>
@@ -81,6 +83,6 @@ export default function RegistrationPage({mode,onNavigate,onDemo}) {
     </div>
    </section>
   </div>
-  <Modal open={showDemo} onClose={()=>setShowDemo(false)} title={t('কারিগরি শিক্ষা ঘুরে দেখুন', 'Explore Karigori Shikkha')} subtitle={t('ডেমো দেখতে কোনো ফর্ম পূরণ করতে হবে না।', 'No form needed to view the demo.')}><p className="tw:text-sm tw:leading-loose tw:text-base-content/70">{t('ইনস্ট্রাক্টর ড্যাশবোর্ড, কোর্স ম্যানেজমেন্ট ও লাইভ ক্লাস ঘুরে দেখো।', 'Explore the instructor dashboard, course management, and live classes.')}</p><button className="tw:btn tw:w-full" onClick={onDemo}>{t('ডেমো ড্যাশবোর্ড খুলুন', 'Open demo dashboard')}</button></Modal>
+  <Modal open={false} onClose={()=>{}} title=""></Modal>
  </main>
 }
